@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F766E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Mata Hana" />
+  <title>Monitoring Mata Hana</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <header class="topbar">
+      <h1 id="topbar-title">Monitoring Harian</h1>
+      <span class="offline-badge" title="Data 100% lokal di perangkat">Offline Lokal</span>
+    </header>
+
+    <main id="main-content">
+      <!-- TAB 1: HARI INI -->
+      <section id="tab-today" class="tab-panel active"></section>
+
+      <!-- TAB 2: GRAFIK & TABEL -->
+      <section id="tab-analytics" class="tab-panel"></section>
+
+      <!-- TAB 3: RIWAYAT & PDF -->
+      <section id="tab-report" class="tab-panel"></section>
+
+      <!-- TAB 4: PENGATURAN -->
+      <section id="tab-settings" class="tab-panel"></section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigasi utama">
+      <button class="nav-btn active" data-tab="today">
+        <span class="nav-icon">✓</span>
+        <span>Hari Ini</span>
+      </button>
+      <button class="nav-btn" data-tab="analytics">
+        <span class="nav-icon">▤</span>
+        <span>Grafik</span>
+      </button>
+      <button class="nav-btn" data-tab="report">
+        <span class="nav-icon">⎙</span>
+        <span>PDF</span>
+      </button>
+      <button class="nav-btn" data-tab="settings">
+        <span class="nav-icon">⚙</span>
+        <span>Atur</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL SHEET: INPUT / EDIT SESI -->
+  <div id="sheet-backdrop" class="modal-backdrop hidden">
+    <div class="bottom-sheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div id="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL PREVIEW FOTO FULLSCREEN -->
+  <div id="photo-modal" class="modal-backdrop hidden">
+    <div class="photo-dialog">
+      <div class="photo-dialog-bar">
+        <strong id="photo-modal-title">Foto</strong>
+        <div class="photo-dialog-actions">
+          <button id="photo-replace-btn" class="btn-ghost-sm">Ganti</button>
+          <button id="photo-delete-btn" class="btn-danger-sm">Hapus</button>
+          <button id="photo-close-btn" class="btn-ghost-sm">Tutup</button>
+        </div>
+      </div>
+      <img id="photo-modal-img" alt="Preview foto mata" />
+    </div>
+  </div>
+
+  <!-- HIDDEN FILE INPUT UNTUK KAMERA / GALERI IPHONE -->
+  <input id="photo-file-input" type="file" accept="image/*" class="hidden" />
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- AREA KHUSUS CETAK / SIMPAN PDF DOKTER MATA -->
+  <section id="print-report" aria-hidden="true"></section>
+
+  <script src="./db.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
+
